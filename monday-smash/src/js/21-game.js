@@ -80,6 +80,7 @@ DM.game = (() => {
     DM.player.reset(DM.CONFIG.spawn);
     DM.input.attach(canvas);
     DM.ui.init();
+    DM.touch.init();
     DM.tools.setTool(0, true);
     DM.character.setTool("punch");
     applySettings(Object.assign({}, DM.state.settings), false);
@@ -177,7 +178,10 @@ DM.game = (() => {
     lastPitch = DM.player.pitch;
     if (!loaded) {
       DM.state.playTime = 0;
-      DM.ui.toast("左键开拆 · Tab 切建造 · V 换视角", 2600);
+      DM.ui.toast(
+        DM.touch.active ? "左下摇杆移动 · 右侧按钮开拆 · 滑动转视角" : "左键开拆 · Tab 切建造 · V 换视角",
+        2600
+      );
     } else {
       DM.ui.toast("存档已载入 · 继续拆", 2200);
     }
@@ -282,6 +286,7 @@ DM.game = (() => {
     DM.state.phase = "paused";
     DM.input.enable(false);
     DM.input.clear();
+    DM.touch.resetStick();
     DM.input.unlockPointer();
     DM.ui.showPause();
   };
@@ -318,6 +323,7 @@ DM.game = (() => {
     DM.state.phase = "menu";
     DM.input.enable(false);
     DM.input.clear();
+    DM.touch.resetStick();
     DM.input.unlockPointer();
     DM.character.setVisible(false);
     DM.viewmodel.setVisible(false);
@@ -370,6 +376,7 @@ DM.game = (() => {
     DM.tools.update(dt);
     DM.effects.update(dt, DM.cameraRig.camera);
     DM.buildmode.update();
+    DM.touch.update();
     DM.cameraRig.update(cameraDt);
     DM.character.update(dt);
     DM.viewmodel.update(cameraDt, { lastPitch });
@@ -444,6 +451,8 @@ DM.game = (() => {
       get effects() { return DM.effects; },
       get build() { return DM.buildmode; },
       get cameraRig() { return DM.cameraRig; },
+      get touch() { return DM.touch; },
+      get input() { return DM.input; },
       get light() { return sun; },
       get renderer() { return renderer; },
       get fps() { return fps; },

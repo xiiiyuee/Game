@@ -220,8 +220,9 @@ DM.player = (() => {
     if (rawLen > 0.01) {
       const wishX = (input.right * cos - input.forward * sin) / rawLen;
       const wishZ = (-input.forward * cos - input.right * sin) / rawLen;
-      targetX = wishX * maxSpeed;
-      targetZ = wishZ * maxSpeed;
+      const mag = Math.min(1, rawLen);
+      targetX = wishX * maxSpeed * mag;
+      targetZ = wishZ * maxSpeed * mag;
     }
 
     const accel = state.onGround ? cfg.accel : cfg.airAccel;

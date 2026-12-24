@@ -4,6 +4,8 @@
 DM.input = (() => {
   const keys = new Set();
   const moveVector = { forward: 0, right: 0 };
+  const touchMove = { forward: 0, right: 0, active: false };
+  let touchSprint = false;
   let jumpQueued = false;
   let firing = false;
   let canvas = null;
@@ -12,7 +14,10 @@ DM.input = (() => {
   let lastX = 0;
   let lastY = 0;
 
-  const isDown = (code) => keys.has(code);
+  const isDown = (code) => {
+    if (code === "ShiftLeft" || code === "ShiftRight") return keys.has(code) || touchSprint;
+    return keys.has(code);
+  };
 
   const consumeJump = () => {
     if (!jumpQueued) return false;
@@ -21,6 +26,11 @@ DM.input = (() => {
   };
 
   const updateMove = () => {
+    if (touchMove.active) {
+      moveVector.forward = touchMove.forward;
+      moveVector.right = touchMove.right;
+      return;
+    }
     let forward = 0;
     let right = 0;
     if (keys.has("KeyW") || keys.has("ArrowUp")) forward += 1;
@@ -31,8 +41,24 @@ DM.input = (() => {
     moveVector.right = right;
   };
 
+  /* 触屏入口：摇杆向量、跳跃、奔跑开关 */
+  const setMove = (forward, right) => {
+    touchMove.forward = forward;
+    touchMove.right = right;
+    touchMove.active = Math.hypot(forward, right) > 0.001;
+  };
+
+  const setSprint = (value) => {
+    touchSprint = !!value;
+  };
+
+  const queueJump = () => {
+    jumpQueued = true;
+  };
+
   const lockPointer = () => {
     if (!canvas) return;
+    if (DM.touch && DM.touch.active) return;
     if (document.pointerLockElement === canvas) return;
     try {
       const promise = canvas.requestPointerLock();
@@ -218,6 +244,9 @@ DM.input = (() => {
     if (!value) {
       keys.clear();
       firing = false;
+      touchMove.forward = 0;
+      touchMove.right = 0;
+      touchMove.active = false;
     }
   };
 
@@ -227,6 +256,9 @@ DM.input = (() => {
     firing = false;
     moveVector.forward = 0;
     moveVector.right = 0;
+    touchMove.forward = 0;
+    touchMove.right = 0;
+    touchMove.active = false;
   };
 
   const look = (dx, dy) => {
@@ -242,6 +274,10 @@ DM.input = (() => {
     updateMove,
     isDown,
     consumeJump,
+    queueJump,
+    setMove,
+    setSprint,
+    toggleView,
     get moveVector() { return moveVector; },
     get firing() { return firing; },
     set firing(value) { firing = value; },

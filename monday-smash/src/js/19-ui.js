@@ -371,7 +371,12 @@ DM.ui = (() => {
       <div class="help-tips">
         <b>玩法提示：</b>修复枪可以把被拆掉的校园恢复原样；建造模式可以自由搭积木；
         破坏率达到 100% 时，你基本上已经把周一拆完了。所有进度仅保存在本机浏览器。
-      </div>`);
+      </div>
+      ${DM.touch && DM.touch.active ? `
+      <div class="help-tips">
+        <b>手机 / 平板：</b>左下摇杆移动，屏幕任意空白处滑动转视角；右下按钮负责拆 / 放、跳跃、奔跑、切换视角与建造；
+        建造模式下顶部是材质栏，另有撤销、重做与拆除按钮；顶部中央可暂停。
+      </div>` : ""}`);
   };
 
   const openSaveModal = () => {
@@ -487,6 +492,16 @@ DM.ui = (() => {
     buildToolbar();
     buildPalette();
     refreshView();
+
+    if (DM.touch && DM.touch.active) {
+      const tags = document.querySelector(".brand-tags");
+      if (tags && !tags.querySelector(".touch-tag")) {
+        const tag = document.createElement("span");
+        tag.className = "touch-tag";
+        tag.textContent = "手机触屏";
+        tags.appendChild(tag);
+      }
+    }
 
     $("btnStart").addEventListener("click", () => DM.game.start("campus"));
     $("btnBlank").addEventListener("click", () => DM.game.start("flat"));

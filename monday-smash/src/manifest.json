@@ -6,7 +6,8 @@
     "src/styles/00-base.css",
     "src/styles/20-hud.css",
     "src/styles/30-panels.css",
-    "src/styles/40-responsive.css"
+    "src/styles/40-responsive.css",
+    "src/styles/50-touch.css"
   ],
   "scripts": [
     "src/js/01-config.js",
@@ -30,6 +31,7 @@
     "src/js/19-ui.js",
     "src/js/20-save.js",
     "src/js/21-game.js",
-    "src/js/22-main.js"
+    "src/js/22-touch.js",
+    "src/js/23-main.js"
   ]
 }

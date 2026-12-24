@@ -37,6 +37,14 @@ npm run dev          # 构建并启动本地预览 http://localhost:4173
 
 主菜单提供：新游戏（校园）、空白地图、读取存档、画质设置、帮助、一键重置。
 
+## 手机 / 平板
+
+触屏设备会自动切换到移动端布局：左下虚拟摇杆移动，屏幕空白处滑动转视角，右下按钮负责拆 / 放、跳跃、奔跑、切换视角与建造；顶部中央暂停，建造模式下顶部是材质栏，右侧额外出现撤销、重做、拆除。
+
+- 首次进入会默认使用「流畅」画质（关阴影、像素比 1），避免手机发热掉帧；可在设置里手动调高。
+- 手机浏览器没有指针锁定，游戏会自动跳过鼠标锁定，改用滑动视角。
+- 想在桌面浏览器里预览触屏布局，可在地址后加 `?touch=1`；强制关闭用 `?touch=0`。
+
 ## 玩法与系统
 
 **五种道具**（独立模型、动画、冷却与反馈）
@@ -70,7 +78,7 @@ monday-smash/
 ├─ src/
 │  ├─ index.template.html
 │  ├─ manifest.json    # CSS / JS 拼接顺序（新增文件必须登记）
-│  ├─ styles/          # 00-base / 20-hud / 30-panels / 40-responsive
+│  ├─ styles/          # 00-base / 20-hud / 30-panels / 40-responsive / 50-touch
 │  └─ js/
 │     ├─ 01-config.js        # 方块表、道具表、画质、默认设置、音效表
 │     ├─ 02-utils.js         # 数学、DOM、随机数、颜色工具
@@ -93,7 +101,8 @@ monday-smash/
 │     ├─ 19-ui.js            # 菜单、HUD、暂停、设置、存档、帮助
 │     ├─ 20-save.js          # localStorage 3 槽位 + 设置
 │     ├─ 21-game.js          # 渲染器、光照、状态机、主循环、调试 API
-│     └─ 22-main.js          # 启动入口
+│     ├─ 22-touch.js         # 触屏摇杆、滑动视角、动作按钮
+│     └─ 23-main.js          # 启动入口
 ├─ tests/              # 无头 Chrome 回归脚本
 └─ dist/index.html     # 构建产物（单文件，可直接运行）
 ```
@@ -118,6 +127,7 @@ monday-smash/
 npm test                     # 构建 + 静态检查（必须通过）
 node tests/smoke.mjs         # 启动 / 菜单 / 无控制台错误
 node tests/gameplay.mjs      # 27 项回归：移动、跳跃、视角、破坏、建造、存档、碰撞等
+node tests/mobile.mjs        # 15 项触屏回归：摇杆、滑动视角、按钮、建造、暂停
 node tests/visual.mjs        # 生成界面截图到 /tmp
 ```
 

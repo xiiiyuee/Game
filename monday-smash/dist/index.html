@@ -1193,6 +1193,257 @@ input[type="range"]::-moz-range-thumb {
   .hud-hints { display: none; }
 }
 
+/* ---------- 触屏操作层 ---------- */
+body.touch .toolbar,
+body.touch .hud-hints,
+body.touch .build-hint,
+body.touch .view-badge {
+  display: none !important;
+}
+
+.touch-ui {
+  position: fixed;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  font-size: 13px;
+  -webkit-touch-callout: none;
+}
+
+body.touch .touch-ui { display: block; }
+
+body.touch .toast {
+  top: 18%;
+  bottom: auto;
+}
+
+/* 顶部暂停 */
+.touch-pause {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 16, 28, 0.62);
+  color: rgba(226, 238, 255, 0.85);
+  font-size: 12px;
+  letter-spacing: 1px;
+  pointer-events: auto;
+  touch-action: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 左下摇杆 */
+.touch-stick {
+  position: absolute;
+  left: calc(env(safe-area-inset-left) + 18px);
+  bottom: calc(env(safe-area-inset-bottom) + 22px);
+  width: 124px;
+  height: 124px;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.stick-base {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.12), rgba(9, 15, 27, 0.45) 72%);
+  box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.28), 0 12px 28px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.stick-base::after {
+  content: "";
+  position: absolute;
+  inset: 33%;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+}
+
+.stick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 240, 190, 0.96), rgba(255, 173, 60, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 20px rgba(255, 160, 40, 0.32), inset 0 -6px 12px rgba(170, 85, 0, 0.25);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 当前道具 */
+.touch-tool {
+  position: absolute;
+  right: calc(env(safe-area-inset-right) + 20px);
+  bottom: calc(env(safe-area-inset-bottom) + 252px);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 16, 28, 0.6);
+  color: rgba(232, 242, 255, 0.86);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  pointer-events: auto;
+  touch-action: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-tool .tt-key {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.touch-ui.building .touch-tool { display: none; }
+
+/* 动作按钮 */
+.touch-actions {
+  position: absolute;
+  right: calc(env(safe-area-inset-right) + 16px);
+  bottom: calc(env(safe-area-inset-bottom) + 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.touch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.touch-btn {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(11, 18, 31, 0.62);
+  color: rgba(230, 240, 255, 0.9);
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
+  transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-btn.pressed,
+.touch-btn:active {
+  transform: scale(0.93);
+  background: rgba(255, 209, 102, 0.2);
+  border-color: rgba(255, 209, 102, 0.65);
+}
+
+.touch-pause.pressed,
+.touch-tool.pressed {
+  background: rgba(255, 209, 102, 0.18);
+  border-color: rgba(255, 209, 102, 0.5);
+}
+
+.touch-btn.mini {
+  width: 46px;
+  height: 46px;
+  font-size: 12px;
+}
+
+.touch-btn.jump {
+  width: 66px;
+  height: 66px;
+  font-size: 14px;
+}
+
+.touch-btn.fire {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  font-size: 18px;
+  color: #3a2506;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: linear-gradient(180deg, rgba(255, 213, 120, 0.97), rgba(255, 148, 62, 0.94));
+  box-shadow: 0 14px 30px rgba(255, 150, 50, 0.34), inset 0 -8px 16px rgba(180, 90, 0, 0.18);
+  overflow: hidden;
+}
+
+.touch-btn.fire .fire-label {
+  position: relative;
+  z-index: 1;
+}
+
+.touch-btn.fire .fire-cd {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0%;
+  background: rgba(12, 18, 30, 0.5);
+  pointer-events: none;
+  transition: height 0.06s linear;
+}
+
+.touch-btn.sprint.on {
+  border-color: rgba(255, 209, 102, 0.7);
+  color: #ffe6a3;
+  background: rgba(255, 209, 102, 0.16);
+}
+
+/* 建造模式专属按钮 */
+.touch-btn.build-only { display: none; }
+.touch-ui.building .touch-btn.build-only { display: inline-flex; align-items: center; justify-content: center; }
+
+/* 建造模式的材质栏移到顶部，避开双手操作区 */
+body.touch .palette {
+  position: fixed;
+  left: calc(env(safe-area-inset-left) + 10px);
+  right: calc(env(safe-area-inset-right) + 10px);
+  top: calc(env(safe-area-inset-top) + 96px);
+  max-width: none;
+  justify-content: flex-start;
+  z-index: 14;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.touch .hud-bottom { bottom: auto; top: calc(env(safe-area-inset-top) + 70px); }
+
+@media (max-width: 420px) {
+  .touch-btn.mini { width: 42px; height: 42px; font-size: 11px; }
+  .touch-btn.fire { width: 84px; height: 84px; }
+  .touch-btn.jump { width: 60px; height: 60px; font-size: 13px; }
+  .touch-stick { width: 112px; height: 112px; }
+  .stick-knob { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+  .touch-tool { bottom: calc(env(safe-area-inset-bottom) + 236px); }
+}
+
+@media (max-height: 460px) {
+  .touch-stick { width: 104px; height: 104px; }
+  .stick-knob { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+  .touch-btn.fire { width: 76px; height: 76px; font-size: 16px; }
+  .touch-btn.jump { width: 56px; height: 56px; font-size: 12px; }
+  .touch-btn.mini { width: 40px; height: 40px; font-size: 11px; }
+  .touch-tool { bottom: calc(env(safe-area-inset-bottom) + 206px); }
+}
+
 </style>
 </head>
 <body>
@@ -3500,8 +3751,9 @@ DM.player = (() => {
     if (rawLen > 0.01) {
       const wishX = (input.right * cos - input.forward * sin) / rawLen;
       const wishZ = (-input.forward * cos - input.right * sin) / rawLen;
-      targetX = wishX * maxSpeed;
-      targetZ = wishZ * maxSpeed;
+      const mag = Math.min(1, rawLen);
+      targetX = wishX * maxSpeed * mag;
+      targetZ = wishZ * maxSpeed * mag;
     }
 
     const accel = state.onGround ? cfg.accel : cfg.airAccel;
@@ -5392,6 +5644,8 @@ DM.cameraRig = (() => {
 DM.input = (() => {
   const keys = new Set();
   const moveVector = { forward: 0, right: 0 };
+  const touchMove = { forward: 0, right: 0, active: false };
+  let touchSprint = false;
   let jumpQueued = false;
   let firing = false;
   let canvas = null;
@@ -5400,7 +5654,10 @@ DM.input = (() => {
   let lastX = 0;
   let lastY = 0;
 
-  const isDown = (code) => keys.has(code);
+  const isDown = (code) => {
+    if (code === "ShiftLeft" || code === "ShiftRight") return keys.has(code) || touchSprint;
+    return keys.has(code);
+  };
 
   const consumeJump = () => {
     if (!jumpQueued) return false;
@@ -5409,6 +5666,11 @@ DM.input = (() => {
   };
 
   const updateMove = () => {
+    if (touchMove.active) {
+      moveVector.forward = touchMove.forward;
+      moveVector.right = touchMove.right;
+      return;
+    }
     let forward = 0;
     let right = 0;
     if (keys.has("KeyW") || keys.has("ArrowUp")) forward += 1;
@@ -5419,8 +5681,24 @@ DM.input = (() => {
     moveVector.right = right;
   };
 
+  /* 触屏入口：摇杆向量、跳跃、奔跑开关 */
+  const setMove = (forward, right) => {
+    touchMove.forward = forward;
+    touchMove.right = right;
+    touchMove.active = Math.hypot(forward, right) > 0.001;
+  };
+
+  const setSprint = (value) => {
+    touchSprint = !!value;
+  };
+
+  const queueJump = () => {
+    jumpQueued = true;
+  };
+
   const lockPointer = () => {
     if (!canvas) return;
+    if (DM.touch && DM.touch.active) return;
     if (document.pointerLockElement === canvas) return;
     try {
       const promise = canvas.requestPointerLock();
@@ -5606,6 +5884,9 @@ DM.input = (() => {
     if (!value) {
       keys.clear();
       firing = false;
+      touchMove.forward = 0;
+      touchMove.right = 0;
+      touchMove.active = false;
     }
   };
 
@@ -5615,6 +5896,9 @@ DM.input = (() => {
     firing = false;
     moveVector.forward = 0;
     moveVector.right = 0;
+    touchMove.forward = 0;
+    touchMove.right = 0;
+    touchMove.active = false;
   };
 
   const look = (dx, dy) => {
@@ -5630,6 +5914,10 @@ DM.input = (() => {
     updateMove,
     isDown,
     consumeJump,
+    queueJump,
+    setMove,
+    setSprint,
+    toggleView,
     get moveVector() { return moveVector; },
     get firing() { return firing; },
     set firing(value) { firing = value; },
@@ -6010,7 +6298,12 @@ DM.ui = (() => {
       <div class="help-tips">
         <b>玩法提示：</b>修复枪可以把被拆掉的校园恢复原样；建造模式可以自由搭积木；
         破坏率达到 100% 时，你基本上已经把周一拆完了。所有进度仅保存在本机浏览器。
-      </div>`);
+      </div>
+      ${DM.touch && DM.touch.active ? `
+      <div class="help-tips">
+        <b>手机 / 平板：</b>左下摇杆移动，屏幕任意空白处滑动转视角；右下按钮负责拆 / 放、跳跃、奔跑、切换视角与建造；
+        建造模式下顶部是材质栏，另有撤销、重做与拆除按钮；顶部中央可暂停。
+      </div>` : ""}`);
   };
 
   const openSaveModal = () => {
@@ -6126,6 +6419,16 @@ DM.ui = (() => {
     buildToolbar();
     buildPalette();
     refreshView();
+
+    if (DM.touch && DM.touch.active) {
+      const tags = document.querySelector(".brand-tags");
+      if (tags && !tags.querySelector(".touch-tag")) {
+        const tag = document.createElement("span");
+        tag.className = "touch-tag";
+        tag.textContent = "手机触屏";
+        tags.appendChild(tag);
+      }
+    }
 
     $("btnStart").addEventListener("click", () => DM.game.start("campus"));
     $("btnBlank").addEventListener("click", () => DM.game.start("flat"));
@@ -6362,6 +6665,7 @@ DM.game = (() => {
     DM.player.reset(DM.CONFIG.spawn);
     DM.input.attach(canvas);
     DM.ui.init();
+    DM.touch.init();
     DM.tools.setTool(0, true);
     DM.character.setTool("punch");
     applySettings(Object.assign({}, DM.state.settings), false);
@@ -6459,7 +6763,10 @@ DM.game = (() => {
     lastPitch = DM.player.pitch;
     if (!loaded) {
       DM.state.playTime = 0;
-      DM.ui.toast("左键开拆 · Tab 切建造 · V 换视角", 2600);
+      DM.ui.toast(
+        DM.touch.active ? "左下摇杆移动 · 右侧按钮开拆 · 滑动转视角" : "左键开拆 · Tab 切建造 · V 换视角",
+        2600
+      );
     } else {
       DM.ui.toast("存档已载入 · 继续拆", 2200);
     }
@@ -6564,6 +6871,7 @@ DM.game = (() => {
     DM.state.phase = "paused";
     DM.input.enable(false);
     DM.input.clear();
+    DM.touch.resetStick();
     DM.input.unlockPointer();
     DM.ui.showPause();
   };
@@ -6600,6 +6908,7 @@ DM.game = (() => {
     DM.state.phase = "menu";
     DM.input.enable(false);
     DM.input.clear();
+    DM.touch.resetStick();
     DM.input.unlockPointer();
     DM.character.setVisible(false);
     DM.viewmodel.setVisible(false);
@@ -6652,6 +6961,7 @@ DM.game = (() => {
     DM.tools.update(dt);
     DM.effects.update(dt, DM.cameraRig.camera);
     DM.buildmode.update();
+    DM.touch.update();
     DM.cameraRig.update(cameraDt);
     DM.character.update(dt);
     DM.viewmodel.update(cameraDt, { lastPitch });
@@ -6726,6 +7036,8 @@ DM.game = (() => {
       get effects() { return DM.effects; },
       get build() { return DM.buildmode; },
       get cameraRig() { return DM.cameraRig; },
+      get touch() { return DM.touch; },
+      get input() { return DM.input; },
       get light() { return sun; },
       get renderer() { return renderer; },
       get fps() { return fps; },
@@ -6815,6 +7127,291 @@ DM.game = (() => {
     get fps() { return fps; },
     get renderer() { return renderer; },
     get scene() { return scene; }
+  };
+})();
+
+/* ==========================================================================
+   触屏操作：左下虚拟摇杆、滑动转视角、右下动作按钮与移动端 HUD 布局
+   仅在粗指针设备或 ?touch=1 时启用，桌面键鼠路径不受影响。
+   ========================================================================== */
+DM.touch = (() => {
+  const coarse = (() => {
+    try {
+      return window.matchMedia("(pointer: coarse)").matches && window.matchMedia("(hover: none)").matches;
+    } catch (error) {
+      return "ontouchstart" in window;
+    }
+  })();
+  const forced = (() => {
+    const query = location.search || "";
+    if (/(?:\?|&)touch=1/.test(query)) return true;
+    if (/(?:\?|&)touch=0/.test(query)) return false;
+    return null;
+  })();
+  const active = forced === null
+    ? coarse && (navigator.maxTouchPoints || 0) > 0
+    : forced;
+
+  let root = null;
+  let canvas = null;
+  let knob = null;
+  let fireBtn = null;
+  let fireLabel = null;
+  let cdEl = null;
+  let toolName = null;
+  let sprintBtn = null;
+  let lastBuild = null;
+  let lastTool = null;
+
+  let stickId = null;
+  let originX = 0;
+  let originY = 0;
+  const stickRadius = 46;
+
+  let lookId = null;
+  let lookX = 0;
+  let lookY = 0;
+  let fireId = null;
+
+  let sprint = false;
+
+  const playing = () => DM.state.phase === "playing";
+
+  const bindButton = (el, onDown, onUp) => {
+    el.addEventListener("pointerdown", (event) => {
+      if (!playing()) return;
+      event.preventDefault();
+      event.stopPropagation();
+      try {
+        el.setPointerCapture(event.pointerId);
+      } catch (error) {
+        /* 部分浏览器不支持对合成指针捕获 */
+      }
+      el.classList.add("pressed");
+      if (onDown) onDown(event, el);
+    });
+    const release = (event) => {
+      el.classList.remove("pressed");
+      if (onUp) onUp(event, el);
+    };
+    el.addEventListener("pointerup", release);
+    el.addEventListener("pointercancel", release);
+  };
+
+  const resetStick = () => {
+    stickId = null;
+    if (knob) knob.style.transform = "translate(0px, 0px)";
+    if (DM.input) DM.input.setMove(0, 0);
+  };
+
+  const updateStick = (x, y) => {
+    let dx = x - originX;
+    let dy = y - originY;
+    const length = Math.hypot(dx, dy);
+    if (length > stickRadius) {
+      dx = (dx / length) * stickRadius;
+      dy = (dy / length) * stickRadius;
+    }
+    if (knob) knob.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    DM.input.setMove(-dy / stickRadius, dx / stickRadius);
+  };
+
+  const onStickDown = (event) => {
+    if (!playing() || stickId !== null) return;
+    event.preventDefault();
+    event.stopPropagation();
+    stickId = event.pointerId;
+    const rect = root.querySelector(".touch-stick").getBoundingClientRect();
+    originX = rect.left + rect.width / 2;
+    originY = rect.top + rect.height / 2;
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch (error) {
+      /* ignore */
+    }
+    updateStick(event.clientX, event.clientY);
+  };
+
+  const onStickMove = (event) => {
+    if (event.pointerId !== stickId) return;
+    event.preventDefault();
+    updateStick(event.clientX, event.clientY);
+  };
+
+  const onStickEnd = (event) => {
+    if (event.pointerId !== stickId) return;
+    resetStick();
+  };
+
+  const onLookDown = (event) => {
+    if (!playing() || event.pointerType === "mouse" || lookId !== null) return;
+    event.preventDefault();
+    lookId = event.pointerId;
+    lookX = event.clientX;
+    lookY = event.clientY;
+    try {
+      canvas.setPointerCapture(event.pointerId);
+    } catch (error) {
+      /* ignore */
+    }
+  };
+
+  const onLookMove = (event) => {
+    if (event.pointerId !== lookId) return;
+    const dx = event.clientX - lookX;
+    const dy = event.clientY - lookY;
+    lookX = event.clientX;
+    lookY = event.clientY;
+    // 手指滑动比鼠标移动更粗糙，给一个固定倍率
+    DM.input.look(dx * 1.9, dy * 1.9);
+  };
+
+  const onLookEnd = (event) => {
+    if (event.pointerId === lookId) lookId = null;
+  };
+
+  const toggleSprint = () => {
+    sprint = !sprint;
+    DM.input.setSprint(sprint);
+    if (sprintBtn) sprintBtn.classList.toggle("on", sprint);
+  };
+
+  const buildDom = () => {
+    const hud = document.getElementById("hud");
+    if (!hud) return;
+    root = document.createElement("div");
+    root.className = "touch-ui";
+    root.innerHTML = `
+      <button class="touch-pause" data-act="pause" type="button" aria-label="暂停">❙❙</button>
+      <div class="touch-stick">
+        <div class="stick-base"></div>
+        <div class="stick-knob"></div>
+      </div>
+      <button class="touch-tool" data-act="tool" type="button">
+        <span class="tt-key">换</span><span class="tt-name">超级拳套</span>
+      </button>
+      <div class="touch-actions">
+        <div class="touch-row">
+          <button class="touch-btn mini build-only" data-act="undo" type="button">撤销</button>
+          <button class="touch-btn mini build-only" data-act="redo" type="button">重做</button>
+          <button class="touch-btn mini build-only" data-act="remove" type="button">拆除</button>
+          <button class="touch-btn mini" data-act="build" type="button">建造</button>
+          <button class="touch-btn mini" data-act="view" type="button">视角</button>
+          <button class="touch-btn mini" data-act="sprint" type="button">奔跑</button>
+        </div>
+        <div class="touch-row main">
+          <button class="touch-btn jump" data-act="jump" type="button">跳跃</button>
+          <button class="touch-btn fire" data-act="fire" type="button">
+            <span class="fire-label">拆</span><i class="fire-cd"></i>
+          </button>
+        </div>
+      </div>`;
+    hud.appendChild(root);
+
+    knob = root.querySelector(".stick-knob");
+    fireBtn = root.querySelector('[data-act="fire"]');
+    fireLabel = root.querySelector(".fire-label");
+    cdEl = root.querySelector(".fire-cd");
+    toolName = root.querySelector(".tt-name");
+    sprintBtn = root.querySelector('[data-act="sprint"]');
+
+    bindButton(root.querySelector('[data-act="pause"]'), () => DM.game.pause());
+    bindButton(root.querySelector('[data-act="tool"]'), () => {
+      if (!DM.state.buildMode) DM.tools.cycle(1);
+    });
+    bindButton(root.querySelector('[data-act="jump"]'), () => DM.input.queueJump());
+    bindButton(root.querySelector('[data-act="build"]'), () => DM.buildmode.toggle());
+    bindButton(root.querySelector('[data-act="view"]'), () => DM.input.toggleView());
+    bindButton(root.querySelector('[data-act="sprint"]'), toggleSprint);
+    bindButton(root.querySelector('[data-act="undo"]'), () => DM.buildmode.undo());
+    bindButton(root.querySelector('[data-act="redo"]'), () => DM.buildmode.redo());
+    bindButton(root.querySelector('[data-act="remove"]'), () => DM.buildmode.remove());
+    bindButton(
+      fireBtn,
+      (event) => {
+        fireId = event.pointerId;
+        if (DM.state.buildMode) DM.buildmode.place();
+        else DM.input.firing = true;
+      },
+      (event) => {
+        if (event.pointerId === fireId) fireId = null;
+        DM.input.firing = false;
+      }
+    );
+
+    // 手指滑出按钮或被系统手势打断时，避免持续开火
+    window.addEventListener("pointerup", (event) => {
+      if (event.pointerId === fireId) {
+        fireId = null;
+        DM.input.firing = false;
+      }
+    });
+    window.addEventListener("pointercancel", (event) => {
+      if (event.pointerId === fireId) {
+        fireId = null;
+        DM.input.firing = false;
+      }
+    });
+
+    const stickEl = root.querySelector(".touch-stick");
+    stickEl.addEventListener("pointerdown", onStickDown);
+    stickEl.addEventListener("pointermove", onStickMove);
+    stickEl.addEventListener("pointerup", onStickEnd);
+    stickEl.addEventListener("pointercancel", onStickEnd);
+    stickEl.addEventListener("lostpointercapture", resetStick);
+
+    canvas = document.getElementById("game");
+    if (canvas) {
+      canvas.addEventListener("pointerdown", onLookDown);
+      canvas.addEventListener("pointermove", onLookMove);
+      canvas.addEventListener("pointerup", onLookEnd);
+      canvas.addEventListener("pointercancel", onLookEnd);
+      canvas.addEventListener("lostpointercapture", onLookEnd);
+    }
+  };
+
+  const init = () => {
+    if (!active) return;
+    document.body.classList.add("touch");
+    buildDom();
+    // 触屏设备默认走流畅档，避免手机发热掉帧；已有设置则尊重玩家选择
+    let stored = false;
+    try {
+      stored = !!localStorage.getItem("demolish_monday_settings_v1");
+    } catch (error) {
+      stored = false;
+    }
+    if (!stored) {
+      DM.state.settings.quality = "low";
+      DM.state.settings.shadows = false;
+    }
+  };
+
+  const update = () => {
+    if (!active || !root) return;
+    const building = DM.state.buildMode;
+    if (building !== lastBuild) {
+      lastBuild = building;
+      root.classList.toggle("building", building);
+      if (fireLabel) fireLabel.textContent = building ? "放置" : "拆";
+    }
+    const tool = DM.TOOLS[DM.state.toolIndex];
+    if (tool && tool !== lastTool) {
+      lastTool = tool;
+      if (toolName) toolName.textContent = tool.name;
+    }
+    if (cdEl) {
+      const ratio = DM.tools.cooldownRatio;
+      cdEl.style.height = `${(ratio * 100).toFixed(0)}%`;
+    }
+  };
+
+  return {
+    active,
+    init,
+    update,
+    resetStick,
+    get sprint() { return sprint; }
   };
 })();
 
