@@ -1,0 +1,73 @@
+/* ---------- 响应式 ---------- */
+@media (max-width: 1024px) {
+  .menu-inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    gap: 26px;
+    padding: 32px clamp(20px, 6vw, 56px);
+    overflow-y: auto;
+  }
+
+  .menu-brand { grid-column: 1; grid-row: 1; max-width: 560px; }
+  .menu-panel { grid-column: 1; grid-row: 2; justify-self: stretch; max-width: 560px; width: 100%; }
+  .menu-footer { grid-column: 1; grid-row: 3; }
+  .brand-title { font-size: clamp(48px, 11vw, 78px); }
+  .brand-desc { margin-top: 14px; }
+  .brand-tags { margin-top: 16px; }
+  .brand-cube { margin-bottom: 18px; }
+
+  .hud-top { padding: 14px 16px; }
+  .hud-right { gap: 8px; }
+  .stat-block { min-width: 110px; padding: 8px 12px; }
+  .stat-value b { font-size: 19px; }
+
+  .slot { width: 66px; height: 78px; }
+  .slot-icon svg { width: 34px; height: 34px; }
+
+  .help-grid { grid-template-columns: 1fr; }
+  .help-keys { flex-basis: 100px; }
+}
+
+@media (max-width: 720px) {
+  .menu-inner { padding: 24px 16px; gap: 20px; }
+  .menu-footer { flex-direction: column; gap: 6px; }
+  .brand-kicker { letter-spacing: 4px; }
+  .brand-title { font-size: clamp(42px, 13vw, 62px); }
+  .brand-desc { font-size: 13px; }
+  .menu-panel { padding: 12px; border-radius: 20px; }
+  .mb-icon { flex-basis: 34px; height: 34px; }
+
+  .pause-card { padding: 22px 18px; border-radius: 22px; }
+  .pause-actions { grid-template-columns: 1fr; }
+  .pause-head h2 { font-size: 26px; }
+  .pause-stats b { font-size: 16px; }
+
+  .modal-card { padding: 22px 16px; }
+  .setting-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .setting-row .setting-control { width: 100%; justify-content: space-between; }
+  input[type="range"] { flex: 1; width: auto; }
+
+  .hud-bottom { bottom: 10px; gap: 6px; }
+  .toolbar { gap: 5px; padding: 6px; border-radius: 16px; }
+  .slot { width: 58px; height: 68px; border-radius: 11px; }
+  .slot-name { font-size: 9px; bottom: 4px; }
+  .slot-icon { inset: 12px 6px 20px; }
+  .slot-icon svg { width: 28px; height: 28px; }
+  .hud-hints { display: none; }
+  .view-badge { display: none; }
+  .stat-block.fps { display: none; }
+  .tool-tip { display: none; }
+
+  .save-slot { flex-wrap: wrap; }
+  .save-actions { width: 100%; justify-content: flex-end; }
+}
+
+@media (max-height: 680px) {
+  .brand-title { font-size: clamp(40px, 9vw, 68px); }
+  .brand-desc { display: none; }
+  .brand-tags { display: none; }
+  .menu-panel { gap: 7px; padding: 12px; }
+  .menu-btn { padding: 11px 14px; }
+  .hud-hints { display: none; }
+}

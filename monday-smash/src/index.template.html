@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131a2a">
+<title>拆掉星期一 · 校园体素沙盒</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131a2a'/%3E%3Cpath d='M32 10 54 22v20L32 54 10 42V22z' fill='%23ffcf5c'/%3E%3Cpath d='M32 10 54 22 32 34 10 22z' fill='%23ffe9a8'/%3E%3C/svg%3E">
+<style>
+/*__BUILD_STYLES__*/
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="loading" class="fullscreen loading">
+  <div class="loading-inner">
+    <div class="loading-cube"><i></i><i></i><i></i><i></i></div>
+    <h1 class="loading-title">拆掉星期一</h1>
+    <p class="loading-sub">DEMOLISH MONDAY</p>
+    <div class="loading-bar"><span id="loadFill"></span></div>
+    <p id="loadText" class="loading-text">正在打开校门…</p>
+  </div>
+</div>
+
+<div id="menu" class="fullscreen screen hidden">
+  <div class="menu-vignette"></div>
+  <div class="menu-inner">
+    <div class="menu-brand">
+      <div class="brand-cube">
+        <span class="cube c1"></span><span class="cube c2"></span><span class="cube c3"></span>
+      </div>
+      <p class="brand-kicker">CAMPUS VOXEL SANDBOX</p>
+      <h1 class="brand-title">拆掉<span>星期一</span></h1>
+      <p class="brand-desc">把早八、点名和周一例会，一起敲成像素碎片。</p>
+      <div class="brand-tags">
+        <span>体素破坏</span><span>双视角</span><span>自由建造</span><span>本地存档</span>
+      </div>
+    </div>
+
+    <div class="menu-panel">
+      <button id="btnStart" class="menu-btn primary" data-sound="click">
+        <span class="mb-icon">▶</span>
+        <span class="mb-body"><b>开始破坏</b><small>进入校园地图</small></span>
+        <span class="mb-arrow">→</span>
+      </button>
+      <button id="btnBlank" class="menu-btn" data-sound="click">
+        <span class="mb-icon">◇</span>
+        <span class="mb-body"><b>空白世界</b><small>从平地开始建造</small></span>
+        <span class="mb-arrow">→</span>
+      </button>
+      <button id="btnContinue" class="menu-btn hidden" data-sound="click">
+        <span class="mb-icon">↻</span>
+        <span class="mb-body"><b>继续游戏</b><small id="continueInfo">读取上次进度</small></span>
+        <span class="mb-arrow">→</span>
+      </button>
+      <button id="btnMenuLoad" class="menu-btn" data-sound="click">
+        <span class="mb-icon">▤</span>
+        <span class="mb-body"><b>读取存档</b><small>本地保存的工地</small></span>
+        <span class="mb-arrow">→</span>
+      </button>
+      <div class="menu-row">
+        <button id="btnHelp" class="menu-btn slim" data-sound="click"><b>操作说明</b></button>
+        <button id="btnSettings" class="menu-btn slim" data-sound="click"><b>设置</b></button>
+      </div>
+    </div>
+
+    <div class="menu-footer">
+      <span>v1.0 · 单文件离线可玩</span>
+      <span id="menuStats">校园体素世界</span>
+    </div>
+  </div>
+</div>
+
+<div id="hud" class="hud hidden">
+  <div class="hud-top">
+    <div class="hud-left">
+      <div id="modePill" class="mode-pill">
+        <span id="modeIcon" class="mode-icon">拆</span>
+        <span id="modeText">破坏模式</span>
+      </div>
+      <div id="toolTip" class="tool-tip">超级拳套 · 左键出拳</div>
+    </div>
+    <div class="hud-right">
+      <div class="stat-block">
+        <div class="stat-label">建筑破坏</div>
+        <div class="stat-value"><b id="rateValue">0.00</b><i>%</i></div>
+        <div class="stat-track"><span id="rateFill"></span></div>
+      </div>
+      <div class="stat-block fps">
+        <div class="stat-label">帧率</div>
+        <div class="stat-value"><b id="fpsValue">--</b><i>FPS</i></div>
+        <div class="stat-sub" id="chunkInfo">-- 区块</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="viewBadge" class="view-badge">第一人称</div>
+
+  <div id="crosshair" class="crosshair">
+    <i class="ch-top"></i><i class="ch-right"></i><i class="ch-bottom"></i><i class="ch-left"></i><b class="ch-dot"></b>
+  </div>
+  <div id="hitmarker" class="hitmarker">✕</div>
+
+  <div id="buildHint" class="build-hint hidden">
+    <span>左键放置</span><span>右键拆除</span><span>滚轮换材质</span><span>Ctrl+Z 撤销</span>
+  </div>
+
+  <div class="hud-bottom">
+    <div id="toolbar" class="toolbar"></div>
+    <div id="palette" class="palette hidden"></div>
+    <div id="hudHints" class="hud-hints">
+      <span><kbd>Tab</kbd>建造</span>
+      <span><kbd>V</kbd>视角</span>
+      <span><kbd>Shift</kbd>奔跑</span>
+      <span><kbd>Space</kbd>跳跃</span>
+      <span><kbd>Esc</kbd>暂停</span>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div id="fpsPanel" class="fps-panel hidden"></div>
+</div>
+
+<div id="pause" class="fullscreen screen hidden">
+  <div class="pause-card">
+    <div class="pause-head">
+      <p class="kicker">GAME PAUSED</p>
+      <h2>周一暂缓</h2>
+      <p class="pause-sub">工地状态已暂停，随时可以继续。</p>
+    </div>
+    <div class="pause-actions">
+      <button id="btnResume" class="menu-btn primary" data-sound="click">
+        <span class="mb-icon">▶</span><span class="mb-body"><b>继续游戏</b><small>回到工地</small></span>
+      </button>
+      <button id="btnSave" class="menu-btn" data-sound="click">
+        <span class="mb-icon">▣</span><span class="mb-body"><b>保存进度</b><small>写入本地存档</small></span>
+      </button>
+      <button id="btnPauseLoad" class="menu-btn" data-sound="click">
+        <span class="mb-icon">▤</span><span class="mb-body"><b>读取存档</b><small>切换工地</small></span>
+      </button>
+      <button id="btnPauseSettings" class="menu-btn" data-sound="click">
+        <span class="mb-icon">⚙</span><span class="mb-body"><b>设置</b><small>画质 · 灵敏度 · 音量</small></span>
+      </button>
+      <button id="btnReset" class="menu-btn danger" data-sound="click">
+        <span class="mb-icon">⟲</span><span class="mb-body"><b>重置世界</b><small>恢复完整校园</small></span>
+      </button>
+      <button id="btnQuit" class="menu-btn ghost" data-sound="click">
+        <span class="mb-icon">‹</span><span class="mb-body"><b>返回主菜单</b></span>
+      </button>
+    </div>
+    <div class="pause-stats">
+      <div><b id="pauseDestroyed">0</b><span>已拆方块</span></div>
+      <div><b id="pauseRate">0.00%</b><span>建筑破坏率</span></div>
+      <div><b id="pausePlaytime">00:00</b><span>工地时长</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="fullscreen modal hidden">
+  <div class="modal-card">
+    <button id="modalClose" class="modal-close" data-sound="click">✕</button>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<div id="dialog" class="fullscreen dialog hidden">
+  <div class="dialog-card">
+    <h3 id="dialogTitle">确认</h3>
+    <p id="dialogText"></p>
+    <div class="dialog-actions">
+      <button id="dialogCancel" class="menu-btn slim" data-sound="click"><b>取消</b></button>
+      <button id="dialogOk" class="menu-btn slim danger" data-sound="click"><b>确认重置</b></button>
+    </div>
+  </div>
+</div>
+
+<script>
+/*__BUILD_VENDOR__*/
+</script>
+<script>
+/*__BUILD_SCRIPTS__*/
+</script>
+</body>
+</html>

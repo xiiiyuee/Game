@@ -1,0 +1,225 @@
+/* ---------- 设置面板 ---------- */
+.settings-list { display: flex; flex-direction: column; gap: 6px; }
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.setting-row .setting-name { font-size: 13px; font-weight: 600; letter-spacing: 0.4px; }
+.setting-row .setting-desc { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+.setting-row .setting-control { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+
+.segmented {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.segmented button {
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  transition: 0.15s ease;
+}
+
+.segmented button:hover { color: #fff; }
+.segmented button.active {
+  background: linear-gradient(180deg, rgba(255, 209, 102, 0.92), rgba(255, 176, 48, 0.92));
+  color: #26180a;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(255, 170, 50, 0.25);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 168px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe6a3, #ffb020);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffcf5c;
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+
+.range-value {
+  width: 46px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.switch {
+  width: 44px;
+  height: 24px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  transition: 0.18s ease;
+  flex: 0 0 auto;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: 0.18s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.switch.on { background: linear-gradient(90deg, #ffc94d, #ff9d4d); border-color: rgba(255, 209, 102, 0.6); }
+.switch.on::after { left: 23px; }
+
+.settings-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.settings-foot .ghost-link {
+  color: rgba(255, 190, 96, 0.85);
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 190, 96, 0.2);
+}
+
+.settings-foot .ghost-link:hover { background: rgba(255, 190, 96, 0.08); }
+
+/* ---------- 存档列表 ---------- */
+.slot-list { display: flex; flex-direction: column; gap: 8px; }
+
+.save-slot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.save-slot:hover { border-color: rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.055); }
+.save-slot.empty { opacity: 0.62; }
+
+.save-index {
+  flex: 0 0 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 209, 102, 0.1);
+  border: 1px solid rgba(255, 209, 102, 0.2);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.save-info { flex: 1; min-width: 0; }
+.save-info b { display: block; font-size: 13px; font-weight: 600; }
+.save-info span { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; letter-spacing: 0.3px; }
+.save-info em { font-style: normal; color: rgba(255, 209, 102, 0.72); }
+
+.save-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+
+.mini-btn {
+  padding: 7px 12px;
+  border-radius: 9px;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(228, 238, 255, 0.8);
+  transition: 0.15s ease;
+}
+
+.mini-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.mini-btn.primary { background: rgba(255, 209, 102, 0.16); border-color: rgba(255, 209, 102, 0.34); color: #ffe2a1; }
+.mini-btn.primary:hover { background: rgba(255, 209, 102, 0.26); }
+.mini-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.mini-btn.danger { color: #ffb1b1; border-color: rgba(255, 107, 107, 0.22); }
+.mini-btn.danger:hover { background: rgba(255, 107, 107, 0.14); }
+
+/* ---------- 操作说明 ---------- */
+.help-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.help-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.help-keys { display: flex; gap: 4px; flex: 0 0 110px; flex-wrap: wrap; }
+.help-keys kbd { min-width: 24px; height: 24px; font-size: 10px; }
+.help-text { font-size: 12px; color: rgba(224, 235, 255, 0.78); line-height: 1.5; }
+.help-text small { display: block; color: var(--muted); font-size: 10px; margin-top: 2px; }
+
+.help-tips {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 209, 102, 0.055);
+  border: 1px solid rgba(255, 209, 102, 0.16);
+  font-size: 11px;
+  line-height: 1.9;
+  color: rgba(240, 231, 205, 0.78);
+}
+
+.help-tips b { color: var(--accent); }
+
+/* ---------- 环境信息 ---------- */
+.about-lines { display: flex; flex-direction: column; gap: 8px; font-size: 12px; line-height: 1.7; color: rgba(220, 232, 255, 0.72); }
+.about-lines code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--cyan); }

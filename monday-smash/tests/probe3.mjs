@@ -1,0 +1,33 @@
+import puppeteer from "puppeteer-core";
+import http from "node:http";
+import fs from "node:fs";
+const CHROME = "/root/.cache/puppeteer/chrome/linux-155.0.8059.39/chrome-linux64/chrome";
+const PORT = 4185;
+const server = http.createServer((req, res) => { res.writeHead(200, {"content-type":"text/html; charset=utf-8"}); fs.createReadStream("/workspace/monday-smash/dist/index.html").pipe(res); });
+await new Promise(r=>server.listen(PORT,r));
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox","--disable-dev-shm-usage","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"] });
+const page = await browser.newPage();
+await page.setViewport({width:1280,height:800});
+page.on("pageerror", e=>console.log("PAGEERR", e.message));
+await page.goto(`http://localhost:${PORT}/`, {waitUntil:"load"});
+await page.waitForFunction("window.__DM__ && window.__DM__.ready", {timeout:60000});
+await page.evaluate(()=>window.__DM__.start("campus"));
+await page.waitForFunction("window.__DM__.phase==='playing'",{timeout:60000});
+await page.evaluate(()=>window.__DM__.step(15, 0.05));
+await page.screenshot({path:"/tmp/dm4-fp.png"});
+await page.evaluate(()=>{window.__DM__.toggleView(); window.__DM__.step(20, 0.05);});
+await page.screenshot({path:"/tmp/dm4-tp.png"});
+// 拆墙近景
+await page.evaluate(()=>{
+  window.__DM__.toggleView();
+  window.__DM__.step(15,0.05);
+  window.__DM__.setTool(2);
+  window.__DM__.aimAt(64, 11, 47);
+  window.__DM__.fire();
+  window.__DM__.step(10, 0.05);
+});
+await page.screenshot({path:"/tmp/dm4-hit.png"});
+console.log(await page.evaluate(()=>window.__DM__.stats()));
+console.log("calls TP shadow", await page.evaluate(()=>{window.__DM__.toggleView(); window.__DM__.step(20,0.05); return window.__DM__.renderer.info.render.calls;}));
+await page.screenshot({path:"/tmp/dm4-tp2.png"});
+await browser.close(); server.close();

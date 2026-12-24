@@ -1,0 +1,23 @@
+{
+  "name": "demolish-monday",
+  "version": "1.0.0",
+  "private": true,
+  "description": "拆掉星期一：Three.js 体素建造与破坏沙盒",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "npm run build && npm run check",
+    "dev": "npm run build && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "three": "0.158.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.43.1"
+  }
+}

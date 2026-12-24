@@ -1,0 +1,35 @@
+{
+  "vendor": [
+    "vendor/three.min.js"
+  ],
+  "styles": [
+    "src/styles/00-base.css",
+    "src/styles/20-hud.css",
+    "src/styles/30-panels.css",
+    "src/styles/40-responsive.css"
+  ],
+  "scripts": [
+    "src/js/01-config.js",
+    "src/js/02-utils.js",
+    "src/js/03-audio.js",
+    "src/js/04-scene-assets.js",
+    "src/js/05-world.js",
+    "src/js/06-worldgen.js",
+    "src/js/07-mesher.js",
+    "src/js/08-player.js",
+    "src/js/09-toolmodels.js",
+    "src/js/10-character.js",
+    "src/js/11-viewmodel.js",
+    "src/js/12-effects.js",
+    "src/js/13-destruction.js",
+    "src/js/14-feedback.js",
+    "src/js/15-tools.js",
+    "src/js/16-buildmode.js",
+    "src/js/17-camera.js",
+    "src/js/18-input.js",
+    "src/js/19-ui.js",
+    "src/js/20-save.js",
+    "src/js/21-game.js",
+    "src/js/22-main.js"
+  ]
+}
